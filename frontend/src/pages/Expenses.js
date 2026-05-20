@@ -171,7 +171,7 @@ const Expenses = () => {
 
   const fetchExpenses = async () => {
     try {
-      let url = 'http://localhost:5000/api/expenses?';
+      let url = 'https://expense-tracker-pro-api-lqy1.onrender.com/api/expenses?';
       if (categoryFilter) url += `category=${categoryFilter}&`;
       if (sortBy) url += `sortBy=${sortBy}&`;
       if (startDate) url += `startDate=${startDate.toISOString()}&`;
@@ -189,10 +189,10 @@ const Expenses = () => {
   const handleSaveExpense = async (expenseData) => {
     try {
       if (selectedExpense) {
-        await axios.put(`http://localhost:5000/api/expenses/${selectedExpense._id}`, expenseData);
+        await axios.put(`https://expense-tracker-pro-api-lqy1.onrender.com/api/expenses/${selectedExpense._id}`, expenseData);
         toast.success('Expense updated successfully');
       } else {
-        await axios.post('http://localhost:5000/api/expenses', expenseData);
+        await axios.post('https://expense-tracker-pro-api-lqy1.onrender.com/api/expenses', expenseData);
         toast.success('Expense added successfully');
       }
       fetchExpenses();
@@ -205,7 +205,7 @@ const Expenses = () => {
   const handleDeleteExpense = async (id) => {
     if (window.confirm('Are you sure you want to delete this expense?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/expenses/${id}`);
+        await axios.delete(`https://expense-tracker-pro-api-lqy1.onrender.com/api/expenses/${id}`);
         toast.success('Expense deleted successfully');
         fetchExpenses();
       } catch (error) {

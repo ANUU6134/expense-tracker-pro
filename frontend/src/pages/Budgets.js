@@ -140,7 +140,7 @@ const Budgets = () => {
 
   const fetchBudgets = async () => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/budgets?month=${selectedMonth}&year=${selectedYear}`);
+      const response = await axios.get(`https://expense-tracker-pro-api-lqy1.onrender.com/api/budgets?month=${selectedMonth}&year=${selectedYear}`);
       setBudgets(response.data.data);
     } catch (error) {
       toast.error('Failed to fetch budgets');
@@ -152,10 +152,10 @@ const Budgets = () => {
   const handleSaveBudget = async (budgetData) => {
     try {
       if (selectedBudget) {
-        await axios.put(`http://localhost:5000/api/budgets/${selectedBudget._id}`, budgetData);
+        await axios.put(`https://expense-tracker-pro-api-lqy1.onrender.com/api/budgets/${selectedBudget._id}`, budgetData);
         toast.success('Budget updated successfully');
       } else {
-        await axios.post('http://localhost:5000/api/budgets', budgetData);
+        await axios.post('https://expense-tracker-pro-api-lqy1.onrender.com/api/budgets', budgetData);
         toast.success('Budget set successfully');
       }
       fetchBudgets();
@@ -168,7 +168,7 @@ const Budgets = () => {
   const handleDeleteBudget = async (id) => {
     if (window.confirm('Are you sure you want to delete this budget?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/budgets/${id}`);
+        await axios.delete(`https://expense-tracker-pro-api-lqy1.onrender.com/api/budgets/${id}`);
         toast.success('Budget deleted successfully');
         fetchBudgets();
       } catch (error) {

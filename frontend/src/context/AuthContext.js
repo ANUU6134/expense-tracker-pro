@@ -29,7 +29,7 @@ export const AuthProvider = ({ children }) => {
 
   const fetchUser = async () => {
     try {
-      const response = await axios.get('http://localhost:5000/api/auth/me');
+      const response = await axios.get('https://expense-tracker-pro-api-lqy1.onrender.com/api/auth/me');
       setUser(response.data.user);
       setIsAuthenticated(true);
     } catch (error) {
@@ -43,7 +43,7 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     try {
-      const response = await axios.post('http://localhost:5000/api/auth/login', {
+      const response = await axios.post('https://expense-tracker-pro-api-lqy1.onrender.com/api/auth/login', {
         email,
         password,
       });
@@ -63,7 +63,7 @@ export const AuthProvider = ({ children }) => {
 
   const register = async (name, email, password) => {
     try {
-      const response = await axios.post('http://localhost:5000/api/auth/register', {
+      const response = await axios.post('https://expense-tracker-pro-api-lqy1.onrender.com/api/auth/register', {
         name,
         email,
         password,
@@ -92,7 +92,7 @@ export const AuthProvider = ({ children }) => {
 
   const updateProfile = async (data) => {
     try {
-      const response = await axios.put('http://localhost:5000/api/auth/update', data);
+      const response = await axios.put('https://expense-tracker-pro-api-lqy1.onrender.com/api/auth/update', data);
       setUser(response.data.user);
       toast.success('Profile updated successfully');
       return true;
@@ -104,7 +104,7 @@ export const AuthProvider = ({ children }) => {
 
   const changePassword = async (currentPassword, newPassword) => {
     try {
-      await axios.put('http://localhost:5000/api/auth/change-password', {
+      await axios.put('https://expense-tracker-pro-api-lqy1.onrender.com/api/auth/change-password', {
         currentPassword,
         newPassword,
       });

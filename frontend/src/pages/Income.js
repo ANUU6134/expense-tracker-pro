@@ -147,7 +147,7 @@ const Income = () => {
 
   const fetchIncomes = async () => {
     try {
-      let url = 'http://localhost:5000/api/incomes?';
+      let url = 'https://expense-tracker-pro-api-lqy1.onrender.com/api/incomes?';
       if (sourceFilter) url += `source=${sourceFilter}&`;
       if (sortBy) url += `sortBy=${sortBy}&`;
       if (startDate) url += `startDate=${startDate.toISOString()}&`;
@@ -165,10 +165,10 @@ const Income = () => {
   const handleSaveIncome = async (incomeData) => {
     try {
       if (selectedIncome) {
-        await axios.put(`http://localhost:5000/api/incomes/${selectedIncome._id}`, incomeData);
+        await axios.put(`https://expense-tracker-pro-api-lqy1.onrender.com/api/incomes/${selectedIncome._id}`, incomeData);
         toast.success('Income updated successfully');
       } else {
-        await axios.post('http://localhost:5000/api/incomes', incomeData);
+        await axios.post('https://expense-tracker-pro-api-lqy1.onrender.com/api/incomes', incomeData);
         toast.success('Income added successfully');
       }
       fetchIncomes();
@@ -181,7 +181,7 @@ const Income = () => {
   const handleDeleteIncome = async (id) => {
     if (window.confirm('Are you sure you want to delete this income record?')) {
       try {
-        await axios.delete(`http://localhost:5000/api/incomes/${id}`);
+        await axios.delete(`https://expense-tracker-pro-api-lqy1.onrender.com/api/incomes/${id}`);
         toast.success('Income deleted successfully');
         fetchIncomes();
       } catch (error) {

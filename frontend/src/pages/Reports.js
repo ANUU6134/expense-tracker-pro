@@ -19,7 +19,7 @@ const Reports = () => {
 
   const fetchReports = async () => {
     try {
-      const response = await axios.get(`http://localhost:5000/api/analytics/reports?period=${period}&year=${year}`);
+      const response = await axios.get(`https://expense-tracker-pro-api-lqy1.onrender.com/api/analytics/reports?period=${period}&year=${year}`);
       setReportData(response.data.data);
     } catch (error) {
       toast.error('Failed to fetch reports');

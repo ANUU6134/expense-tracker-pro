@@ -19,7 +19,7 @@ const QuickAddExpense = ({ isOpen, onClose, onSuccess }) => {
     e.preventDefault();
     setLoading(true);
     try {
-      await axios.post('http://localhost:5000/api/expenses', formData);
+      await axios.post('https://expense-tracker-pro-api-lqy1.onrender.com/api/expenses', formData);
       toast.success('Expense added successfully');
       onSuccess();
       onClose();
